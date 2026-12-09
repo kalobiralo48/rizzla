@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-display), system-ui, sans-serif;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #0d0d0e;
+    color: #e8dfcf;
+    font-family: var(--font-sans);
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    margin: 0;
+    background-color: #0d0d0e;
+    color: #e8dfcf;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* Subtle dark studio scrollbar */
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0d0d0e;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(232, 223, 207, 0.18);
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(217, 155, 82, 0.45);
+  }
+}
+
+@keyframes scrollHairlineDrop {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.animate-scroll-hairline {
+  animation: scrollHairlineDrop 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scroll-hairline {
+    animation: none;
+    transform: translateY(0);
+    opacity: 0.85;
+  }
+}
